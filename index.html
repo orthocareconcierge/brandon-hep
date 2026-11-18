@@ -412,7 +412,7 @@ body {
       <div id="daily-list"></div>
 
       <!-- ROTATION SECTION -->
-      <div class="section-label" style="margin-top:28px;">Rotation &mdash; Pick 3 to 4 Per Day</div>
+      <div class="section-label" style="margin-top:28px;">Rotation, Pick 3 to 4 Per Day</div>
       <div class="card card-gold intro-card"><p id="pool-intro"></p></div>
       <div class="prog-pill" id="pool-progress" onclick="poolProgressTap()">0 of 0 this rotation</div>
       <div id="pool-list"></div>
@@ -453,7 +453,7 @@ body {
   </div>
   <div class="page-content">
     <div class="section-label">Stop Immediately If</div>
-    <div class="precaution-card"><h4>Red Flags &mdash; Stop And Contact Kelly</h4><ul id="redflags-list"></ul></div>
+    <div class="precaution-card"><h4>Red Flags, Stop And Contact Kelly</h4><ul id="redflags-list"></ul></div>
     <div id="restrictions-list"></div>
     <div class="section-label">Pain During Exercise</div>
     <div class="card">
@@ -476,7 +476,7 @@ body {
   <div class="page-content">
     <div id="report-chrome">
       <div class="card card-gold intro-card">
-        <p>This is your progress log. To send it to Kelly: tap <b>Save As PDF</b> below. The print screen opens &mdash; on iPhone, tap the <b>Share</b> icon, then send the PDF to Kelly however you like (Messages or Mail).</p>
+        <p>This is your progress log. To send it to Kelly: tap <b>Save As PDF</b> below. The print screen opens, on iPhone, tap the <b>Share</b> icon, then send the PDF to Kelly however you like (Messages or Mail).</p>
       </div>
       <button class="export-btn" onclick="window.print()">&#128424; Save As PDF</button>
     </div>
@@ -545,7 +545,9 @@ const poolExercises = [
   { name: 'Standing Shoulder Raises to 90 (3 Positions)', rx: '10 to 15 reps each position · 2 sets · thumbs up', log: false, video: '',
     cues: ['Set up with your back against a foam roller or the pop-out corner of a wall, feet a bit forward, pelvis tucked under, head up, and your spine flat against the surface.', 'Set your shoulder blades back and down, pinching them together. Use a mirror to make sure your shoulders do not hike up.', 'Keeping that posture, raise your arms to 90 degrees with your thumbs up, working three positions: flexion straight in front, scaption halfway between front and side, and abduction out to the side.', 'Do a set in each position. The posture and setup stay the same, only the angle of your arms changes.', 'Stop at 90 degrees and keep your shoulders down the whole time, no hiking.'] },
   { name: 'Single Arm Pec Stretch (Doorway)', rx: '30 sec hold · 3 reps · each side', log: false, video: 'single-arm-pec-stretch.mp4',
-    cues: ['Stand in a doorway and place one forearm on the door frame with your elbow at about shoulder height.', 'Gently step or lean forward until you feel a stretch across the front of your chest and shoulder.', 'Keep it a static hold and breathe, do not force it.', 'Switch sides.'] },
+    cues: ['Stand in a doorway and place one forearm on the door frame with your elbow at about shoulder height.', 'Gently step or lean forward until you feel a stretch across the front of your chest and shoulder.', 'Only go to the range just before the pain, and ease into it slowly.', 'Keep it a static hold and breathe, do not force it.', 'Switch sides.'] },
+  { name: 'Biceps Stretch (Doorframe)', rx: '30 sec hold · 3 reps · each side', log: false, video: '',
+    cues: ['Stand next to a doorframe with the arm you are stretching down by your side.', 'Place that hand back against the edge of the doorframe with your arm straight and your palm facing forward.', 'Take a small step forward with one foot.', 'Slowly and gently rotate your body away from the arm on the doorframe until you feel a stretch along the front of your upper arm and shoulder.', 'Only go to the range just before the pain, and ease into it slowly. Hold, then switch sides.'] },
   { name: 'Lat Stretch', rx: '30 sec hold · 3 reps · each side', log: false, video: 'lat-stretch.mp4',
     cues: ['Place your hand flat on a counter or sturdy surface with your arm out straight in front of you.', 'Keeping your hand planted, sit your hips back and lean away from the counter until you feel a stretch down the side of your back and under your arm.', 'Keep your arm long and your shoulder relaxed. Breathe and hold, then switch sides.'] },
   { name: 'Wall Clocks', rx: '2 to 3 rounds · each side', log: false, video: 'wall-clocks.mp4',
@@ -694,7 +696,7 @@ function exerciseCard(section, idx, ex) {
 }
 function renderLogBlock(section, idx, sets) {
   return `<div class="log-section">
-    <h5>Log Sets &mdash; Reps &amp; Load</h5>
+    <h5>Log Sets, Reps &amp; Load</h5>
     <div class="log-col-headers"><span></span><span>Reps</span><span>Load</span></div>
     <div id="sets-${section}-${idx}">${sets.map((s, si) => renderSetRow(section, idx, si, s)).join('')}</div>
     <button class="add-set-btn" onclick="addSet('${section}',${idx})">+ Add Set</button>
@@ -999,7 +1001,7 @@ function renderReport() {
   }
   const logs = buildReportLogs();
   if (logs) h += `<div class="rep-h">Exercise Logs</div>` + logs;
-  h += `<div class="rep-foot">OrthoCare Concierge LLC &mdash; Kelly Davis<br>Proprietary &amp; Confidential</div>`;
+  h += `<div class="rep-foot">OrthoCare Concierge LLC, Kelly Davis<br>Proprietary &amp; Confidential</div>`;
   document.getElementById('print-area').innerHTML = h;
 }
 function buildReportLogs() {
