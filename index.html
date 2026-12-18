@@ -405,17 +405,11 @@ body {
     </div>
 
     <div id="today-tab">
-      <!-- DAILY SECTION -->
-      <div class="section-label">Today's Plan</div>
+      <!-- POST-OP SECTION (Brandon's active program) -->
+      <div class="section-label">Post-Op Shoulder</div>
       <div class="card card-gold intro-card"><p id="daily-intro"></p></div>
       <div class="prog-pill" id="daily-progress">0 of 0 done today</div>
       <div id="daily-list"></div>
-
-      <!-- ROTATION SECTION -->
-      <div class="section-label" style="margin-top:28px;">Rotation, Pick 3 to 4 Per Day</div>
-      <div class="card card-gold intro-card"><p id="pool-intro"></p></div>
-      <div class="prog-pill" id="pool-progress" onclick="poolProgressTap()">0 of 0 this rotation</div>
-      <div id="pool-list"></div>
 
       <!-- SESSION WRAP-UP -->
       <div class="card" style="margin-top:18px;">
@@ -514,9 +508,10 @@ body {
 
 const CLIENT_NAME = 'Brandon';
 
-// --- DAILY SECTION ---------------------------------------------------
-const dailyIntro = 'Everything here is part of your daily plan. The frequency for each one is in its line. Checking it off means you did it today. Tap an exercise for cues and video.';
-const dailyExercises = [
+// --- DAILY SECTION (post-op; the real list is defined below) ---------
+const dailyIntro = 'Your post-op shoulder work. Move slowly and only TO the point of discomfort, never into a painful range. If a line says ice after, ice your shoulder when you finish. Checking one off means you did it today.';
+// PAUSED while Brandon is post-op (cervical/nerve program, kept for later):
+const dailyExercises_cervical_paused = [
   { name: 'Posture Openers', rx: '5 sec holds · 5 reps · 10 sets · hourly', log: false, video: 'posture-openers.mp4',
     cues: ['Stand tall with your arms relaxed by your sides.', 'Rotate your palms outward so they face forward.', 'Squeeze your shoulder blades back and down, then hold for 5 seconds.'] },
   { name: 'Chin Tucks', rx: '5 sec holds · 5 reps · 2 sets · pair with Posture Openers', log: false, video: 'seated-chin-tuck.mp4',
@@ -535,7 +530,8 @@ const dailyExercises = [
 
 // --- ROTATION SECTION (unused for this patient) ----------------------
 const poolIntro = 'Pick 3 to 4 of these to add to your day. Checks carry over until you have worked through the whole list, then it resets for a fresh round.';
-const poolExercises = [
+// PAUSED while Brandon is post-op (shoulder strengthening rotation, kept for later):
+const poolExercises_shoulder_paused = [
   { name: 'Thoracic Extension over Foam Roller', rx: '8 to 10 reps · 2 to 3 levels', log: false, video: 'thoracic-extension.mp4',
     cues: ['Lie on your back with a foam roller across your upper back, running side to side, knees bent and feet flat.', 'Support your head with your hands and keep your elbows in toward each other.', 'Gently arch back over the roller, letting your upper back extend, then come back up.', 'Keep your ribs down and do not arch from your low back. The movement comes from the upper and mid back.', 'Move the roller to a slightly different level of your upper back and repeat.', 'You can also do this seated, extending your upper back over the top of a chair back.'] },
   { name: 'ER Pull Outs', rx: '12 to 15 reps · 2 sets', log: false, video: 'er-pull-outs.mp4',
@@ -554,6 +550,23 @@ const poolExercises = [
     cues: ['Stand facing a wall with one hand flat on it at shoulder height, using a light resistance band for gentle tension.', 'Keeping your hand in contact, trace it out to different clock positions: 12, 3, 6, 9, and back to center.', 'Move from your shoulder blade, keeping the shoulder down and the motion smooth and controlled.'] },
   { name: 'Prone Extension', rx: '10 to 15 reps · 2 sets · each side', log: false, video: 'prone-extension.mp4',
     cues: ['You can do this bent over with one hand propped on your knee, or half-kneeling with your trunk supported on a couch or workout bench.', 'With your arm hanging down, raise it back and up past your body into extension, thumb leading.', 'Lift from the back of the shoulder and the shoulder blade, keeping the shoulder down, then lower with control.'] }
+];
+
+// --- POST-OP SHOULDER SECTION (Brandon's active program) -------------
+const poolExercises = [];
+const dailyExercises = [
+  { name: 'Shoulder Pulleys: Flexion and Abduction/Scaption', rx: '10 reps · 5 sec holds · 2x per day max · ice after', log: false, video: '',
+    cues: ['Sit tall underneath an overhead pulley set up in a doorway. Use your good arm to do the lifting and let the surgical arm stay relaxed.', 'FLEXION: raise the surgical arm straight out in front and up. Keep your elbow straight and your pinky forward, in line with your shoulder. Do not shrug or use your upper trap to lift.', 'ABDUCTION and SCAPTION: start with your elbow slightly bent, then raise the arm out to the side (abduction) or at a slight forward angle (scaption).', 'Go slowly and with control, only TO the point of discomfort, never into a painful range.', 'Hold at the top for 5 seconds, then lower slowly. Do 10 reps. Two times a day at most, and ice your shoulder afterward.'] },
+  { name: 'Table Slides into Flexion', rx: '10 reps · 5 sec holds · 2 to 3x per day', log: false, video: '',
+    cues: ['Sit at a table with your surgical hand flat on the surface. A towel or cloth under your hand helps it glide.', 'Keeping the hand flat, slide it forward along the table as far as is comfortable, letting your trunk lean forward and your shoulder reach into flexion.', 'Once the arm has slid as far as it comfortably goes, keep the hand planted and scoot your body and chair back away from the table to add a little more range.', 'Go only to the point of discomfort, not into pain. Hold the end position for 5 seconds, then slide back.', 'Move slowly and with control. Do 10 reps.'] },
+  { name: 'Pendulums: Front-to-Back, Side-to-Side, Circles', rx: '10 each direction · several times a day for stiffness', log: false, video: '',
+    cues: ['Lean forward and support yourself with your good hand on a table or chair, letting the surgical arm hang straight down, loose and heavy.', 'Move the arm by rocking your BODY, not by using your shoulder muscles. The arm just hangs and goes along for the ride.', 'Rock to swing the arm front to back, then side to side, then in small circles each direction.', 'You may hold up to a 1 pound weight if it feels comfortable, to help the arm relax and hang.', 'Keep the arm relaxed the whole time. About 10 in each direction, as many times a day as you need for stiffness.'] },
+  { name: 'Posture Openers', rx: '5 sec holds · 5 reps · hourly', log: false, video: 'posture-openers.mp4',
+    cues: ['Stand tall with your arms relaxed by your sides.', 'Rotate your palms outward so they face forward.', 'Squeeze your shoulder blades back and down, then hold for 5 seconds.'] },
+  { name: 'Biceps Curls with 1 lb', rx: '10 reps · 1 lb · slow motion only', log: false, video: '',
+    cues: ['Hold a 1 pound weight in your surgical hand with your elbow tucked at your side.', 'Before you move, set your shoulder blade back and down, and keep it set the whole time.', 'Slowly bend your elbow to curl the weight up, then slowly lower it. Slow motion only, no swinging.', 'Keep your upper arm still and your shoulder quiet. The work happens only at the elbow.'] },
+  { name: 'Isometric Flexion and Abduction into a Pillow', rx: '5 sec holds · 10 reps each · arm stays at side', log: false, video: '',
+    cues: ['Set your shoulder blade back and down first, and keep your arm down by your side the whole time.', 'FLEXION: place a pillow between the front of your forearm and a wall or doorframe in front of you. Keeping your elbow bent at your side, gently press your arm forward into the pillow.', 'ABDUCTION: place the pillow between the outside of your arm and a wall. Gently press your arm out to the side into the pillow.', 'Use your arm muscles to push lightly, not your body leaning in. Your arm does not move.', 'Push to a light, comfortable effort and hold for 5 seconds. Do 10 reps in each direction.'] }
 ];
 
 // --- GOALS -----------------------------------------------------------
@@ -664,11 +677,8 @@ function doneCount(section) {
 function renderToday() {
   document.getElementById('client-name-hero').textContent = CLIENT_NAME;
   document.getElementById('daily-intro').textContent = dailyIntro;
-  document.getElementById('pool-intro').textContent = poolIntro;
   document.getElementById('daily-list').innerHTML = sectionData('daily').map((ex, i) => exerciseCard('daily', i, ex)).join('');
-  document.getElementById('pool-list').innerHTML = sectionData('pool').map((ex, i) => exerciseCard('pool', i, ex)).join('');
   updateProgress('daily');
-  updateProgress('pool');
   document.getElementById('session-notes').value = hepLog['s-' + todayKey() + '-notes'] || '';
 }
 
@@ -751,7 +761,7 @@ function updateProgress(section) {
   const done = doneCount(section);
   const el = document.getElementById(section + '-progress');
   if (!el) return;
-  if (section === 'daily') {
+  if (section === 'daily' || section === 'postop') {
     el.textContent = done + ' of ' + total + ' done today';
     el.classList.toggle('complete', done === total && total > 0);
   } else {
